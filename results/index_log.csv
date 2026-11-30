@@ -1,0 +1,2 @@
+rows,m,ef_construction,build_seconds,index_bytes,db_size,maintenance_work_mem,workers
+100000,16,64,100.2,204693504,391 MB,512MB,2

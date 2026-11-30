@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# data and embeddings (dataset content belongs to its authors; don't commit it)
+data/
+*.npy
+*.parquet
+
+# throwaway scripts
+peek.py
+count_titles.py

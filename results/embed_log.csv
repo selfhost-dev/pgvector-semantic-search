@@ -1,0 +1,3 @@
+role,start,end,rows,seconds,titles_per_s,model,device,cpu,batch
+query,1,1000,1000,5.7,177,all-MiniLM-L6-v2,cpu,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",256
+corpus,1,100000,100000,514.5,194,all-MiniLM-L6-v2,cpu,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",256

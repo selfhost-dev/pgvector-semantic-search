@@ -1,0 +1,2 @@
+limit,rows_loaded,seconds,rows_per_s,batch,table_size
+100000,60000,213.2,281,2000,188 MB
