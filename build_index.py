@@ -12,6 +12,8 @@ ap.add_argument("--m", type=int, default=16)
 ap.add_argument("--efc", type=int, default=64, help="ef_construction")
 ap.add_argument("--name", default="hn_titles_hnsw")
 ap.add_argument("--drop", action="store_true", help="drop the index first (rebuild)")
+ap.add_argument("--mwm", default="256MB")
+ap.add_argument("--workers", type=int, default=0)
 args = ap.parse_args()
 
 load_dotenv()
@@ -41,9 +43,10 @@ try:
     print(f"Index {args.name}: m={args.m}, ef_construction={args.efc}")
 
     conn.execute("SET statement_timeout = 0")
-    conn.execute("SET max_parallel_maintenance_workers = 0")
-    conn.execute("SET maintenance_work_mem = '256MB'")
-
+    conn.execute(f"SET max_parallel_maintenance_workers = {args.workers}")
+    conn.execute(f"SET maintenance_work_mem = '{args.mwm}'")
+    mwm = conn.execute("SHOW maintenance_work_mem").fetchone()[0]
+    conn.add_notice_handler(lambda d: print("NOTICE:", d.message_primary))
     if args.drop:
         conn.execute(f"DROP INDEX IF EXISTS {args.name}")
         print("Dropped old index (if it existed)")

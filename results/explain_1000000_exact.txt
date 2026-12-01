@@ -1,0 +1,36 @@
+query vector = stored embedding of id 25598811; enable_indexscan=off; date 2026-12-01; warm
+                                                                    QUERY PLAN                                                                     
+---------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=251998.93..252000.09 rows=10 width=16) (actual time=833.245..837.991 rows=10.00 loops=1)
+   Buffers: shared hit=2149 read=234655
+   InitPlan 1
+     ->  Bitmap Heap Scan on hn_titles hn_titles_1  (cost=1.53..2.65 rows=1 width=1544) (actual time=0.060..0.061 rows=1.00 loops=1)
+           Recheck Cond: (id = 25598811)
+           Heap Blocks: exact=1
+           Buffers: shared hit=4
+           ->  Bitmap Index Scan on hn_titles_pkey  (cost=0.00..1.53 rows=1 width=0) (actual time=0.022..0.022 rows=1.00 loops=1)
+                 Index Cond: (id = 25598811)
+                 Index Searches: 1
+                 Buffers: shared hit=3
+   ->  Gather Merge  (cost=251996.28..368462.06 rows=999994 width=16) (actual time=828.220..832.963 rows=10.00 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=2149 read=234655
+         ->  Sort  (cost=250996.26..252037.92 rows=416664 width=16) (actual time=798.274..798.275 rows=7.67 loops=3)
+               Sort Key: ((hn_titles.embedding <=> (InitPlan 1).col1))
+               Sort Method: top-N heapsort  Memory: 25kB
+               Buffers: shared hit=2145 read=234655
+               Worker 0:  Sort Method: top-N heapsort  Memory: 25kB
+               Worker 1:  Sort Method: top-N heapsort  Memory: 25kB
+               ->  Parallel Seq Scan on hn_titles  (cost=0.00..241992.30 rows=416664 width=16) (actual time=4.924..702.511 rows=333333.33 loops=3)
+                     Buffers: shared hit=2129 read=234655
+ Planning:
+   Buffers: shared hit=1
+ Planning Time: 0.138 ms
+ JIT:
+   Functions: 19
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 1.704 ms (Deform 0.656 ms), Inlining 0.000 ms, Optimization 0.801 ms, Emission 18.559 ms, Total 21.064 ms
+ Execution Time: 838.457 ms
+(31 rows)
+

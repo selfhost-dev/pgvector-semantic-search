@@ -1,0 +1,10 @@
+Limit  (cost=228.37..234.84 rows=10 width=16) (actual time=2.270..2.327 rows=10.00 loops=1)
+  Buffers: shared hit=153 read=423
+  ->  Index Scan using hn_titles_hnsw on hn_titles  (cost=228.37..646454.28 rows=999994 width=16) (actual time=2.269..2.323 rows=10.00 loops=1)
+        Order By: (embedding <=> '[query vector]'::vector)
+        Index Searches: 1
+        Buffers: shared hit=153 read=423
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.103 ms
+Execution Time: 2.348 ms
