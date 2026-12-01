@@ -1,6 +1,6 @@
 # pgvector semantic search on Selfhost.dev Managed PostgreSQL
 
-Built by <your name>. A small semantic search API over 1,000,000 Hacker News titles,
+Built by Biswarup Mukherjee. A small semantic search API over 1,000,000 Hacker News titles,
 using pgvector 0.8.6 and an HNSW index on a Selfhost.dev Managed PostgreSQL 18
 database, measured at 100k and at 1M rows. All measurements are my own,
 taken on 2026-11-30 and 2026-12-01.
